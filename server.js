@@ -488,5 +488,18 @@ async function callGSheet(payload) {
   });
   return res.json();
 }
-
 app.listen(PORT, () => console.log(`DAILY FRUITS webhook live on port ${PORT}`));
+app.get("/privacy", (req, res) => {
+  res.type("html").send(`
+    <!doctype html>
+    <html>
+      <head><meta charset="utf-8"><title>DAILY FRUITS - Privacy Policy & Data Deletion</title></head>
+      <body style="font-family:sans-serif;max-width:680px;margin:40px auto;line-height:1.6;">
+        <h1>DAILY FRUITS - Privacy Policy & User Data Deletion</h1>
+        <p>DAILY FRUITS (Koramangala, Bengaluru) collects your WhatsApp phone number, order items, and delivery location solely to fulfill food and juice orders.</p>
+        <h2>User Data Deletion Instructions</h2>
+        <p>To request deletion of your order history or contact details, send a WhatsApp message with <strong>DELETE MY DATA</strong> to <strong>+91 94868 07949</strong> or email <strong>manimani53599@gmail.com</strong>. All records are removed within 48 hours.</p>
+      </body>
+    </html>
+  `);
+});
