@@ -487,9 +487,7 @@ async function callGSheet(payload) {
     body: JSON.stringify({ ...payload, token: GSHEET_SECRET })
   });
   return res.json();
-}
-app.listen(PORT, () => console.log(`DAILY FRUITS webhook live on port ${PORT}`));
-app.get("/privacy", (req, res) => {
+} app.get("/privacy", (req, res) => {
   res.type("html").send(`
     <!doctype html>
     <html>
@@ -503,3 +501,4 @@ app.get("/privacy", (req, res) => {
     </html>
   `);
 });
+app.listen(PORT, () => console.log(`DAILY FRUITS webhook live on port ${PORT}`));
